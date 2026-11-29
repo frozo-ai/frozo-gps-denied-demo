@@ -1,0 +1,18 @@
+name: fallback
+fallback_enabled: true
+# Height reference moved off GPS (reboot_required, so set before flight) and
+# external-vision position fusion enabled alongside optical flow.
+px4_params:
+  EKF2_HGT_REF: 0      # 0 = barometric pressure (default 1 = GPS)
+  EKF2_EV_CTRL: 3      # bit0 horizontal position + bit1 vertical position
+  EKF2_OF_CTRL: 1      # optical flow fusion (already default, set explicitly)
+denial:
+  mode: sensor_off
+  trigger_after_s: 25.0
+  duration_s: 60.0
+mission:
+  takeoff_altitude_m: 15.0
+vio:
+  drift_per_metre: 0.01
+  random_walk_sigma: 0.02
+  white_noise_sigma: 0.03
