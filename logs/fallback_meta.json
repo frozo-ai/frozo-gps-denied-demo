@@ -1,0 +1,70 @@
+{
+  "run": "fallback",
+  "fallback_enabled": true,
+  "flow_injected": false,
+  "denial_mode": "sensor_off",
+  "denial_trigger_after_legs_s": 8.0,
+  "t_denied_s": 19.504,
+  "samples": 1591,
+  "px4_params_applied": {
+    "EKF2_EV_CTRL": 3.0,
+    "EKF2_HGT_REF": 0.0,
+    "EKF2_OF_CTRL": 1.0
+  },
+  "vio_model": {
+    "drift_per_metre": 0.01,
+    "random_walk_sigma": 0.02,
+    "white_noise_sigma": 0.03,
+    "scale_error": 0.01,
+    "yaw_error_deg": 0.5,
+    "quality": 180
+  },
+  "mission_events": [
+    [
+      0.96,
+      "offboard mode requested"
+    ],
+    [
+      1.01,
+      "arm requested"
+    ],
+    [
+      2.96,
+      "climbing to 15 m"
+    ],
+    [
+      11.41,
+      "starting waypoint leg 0"
+    ],
+    [
+      11.46,
+      "reached waypoint 0"
+    ],
+    [
+      18.21,
+      "reached waypoint 1"
+    ],
+    [
+      24.91,
+      "reached waypoint 2"
+    ],
+    [
+      31.97,
+      "reached waypoint 3"
+    ],
+    [
+      38.71,
+      "reached waypoint 4"
+    ],
+    [
+      38.71,
+      "mission complete"
+    ],
+    [
+      79.52,
+      "commanded AUTO.RTL"
+    ]
+  ],
+  "ulog": "logs/fallback.ulg",
+  "ulog_source": "build/px4_sitl_default/rootfs/log/2026-11-29/06_32_22.ulg"
+}

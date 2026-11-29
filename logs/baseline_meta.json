@@ -1,0 +1,58 @@
+{
+  "run": "baseline",
+  "fallback_enabled": false,
+  "flow_injected": false,
+  "denial_mode": "sensor_off",
+  "denial_trigger_after_legs_s": 8.0,
+  "t_denied_s": 19.458,
+  "samples": 1588,
+  "px4_params_applied": {},
+  "vio_model": {
+    "drift_per_metre": 0.01,
+    "random_walk_sigma": 0.02,
+    "white_noise_sigma": 0.03,
+    "scale_error": 0.01,
+    "yaw_error_deg": 0.5,
+    "quality": 180
+  },
+  "mission_events": [
+    [
+      0.96,
+      "offboard mode requested"
+    ],
+    [
+      1.01,
+      "arm requested"
+    ],
+    [
+      2.96,
+      "climbing to 15 m"
+    ],
+    [
+      11.41,
+      "starting waypoint leg 0"
+    ],
+    [
+      11.45,
+      "reached waypoint 0"
+    ],
+    [
+      18.3,
+      "reached waypoint 1"
+    ],
+    [
+      25.01,
+      "reached waypoint 2"
+    ],
+    [
+      70.06,
+      "timed out on waypoint 3"
+    ],
+    [
+      79.46,
+      "commanded AUTO.RTL"
+    ]
+  ],
+  "ulog": "logs/baseline.ulg",
+  "ulog_source": "build/px4_sitl_default/rootfs/log/2026-11-29/06_30_54.ulg"
+}

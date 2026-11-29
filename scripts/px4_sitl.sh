@@ -26,6 +26,18 @@ pkill -f "bin/px4" 2>/dev/null || true
 sleep 1
 mkdir -p "$R/rootfs"
 
+# Start every run from airframe defaults.
+#
+# PX4 autosaves parameter changes to rootfs/parameters.bson a few seconds after
+# they are made, and the airframe file uses "param set-default", which does NOT
+# override an explicitly saved value. One run that set SENS_EN_GPSSIM=0 therefore
+# poisoned every later boot: the simulated GPS never started, so there was no fix,
+# no home position, and the vehicle never reached "Ready for takeoff". Clearing the
+# parameter file makes runs independent and reproducible.
+if [ "${PX4_KEEP_PARAMS:-0}" != "1" ]; then
+  rm -f "$R/rootfs/parameters.bson" "$R/rootfs/parameters_backup.bson"
+fi
+
 # px4 symlinks <workdir>/etc -> <rootfs_directory>, so the positional argument
 # must BE the etc directory. Passing its parent makes rcS look for airframes one
 # level too high and fail with "no autostart file found".

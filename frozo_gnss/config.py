@@ -81,7 +81,7 @@ class DenialSpec:
     duration_s: float = 60.0
     spoof_drift_mps: float = 2.0
 
-    VALID_MODES = ("sensor_off", "no_sats", "spoof")
+    VALID_MODES = ("sensor_off", "estimator_off", "no_sats", "spoof")
 
     def __post_init__(self) -> None:
         if self.mode not in self.VALID_MODES:
