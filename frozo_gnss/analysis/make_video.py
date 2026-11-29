@@ -21,6 +21,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Render the GNSS-denial comparison video")
     ap.add_argument("--out", default="media/comparison.mp4")
     ap.add_argument("--seconds", type=float, default=24.0, help="target video duration")
+    ap.add_argument("--layout", choices=("row", "stacked"), default="row",
+                    help="stacked suits embedding in a page column")
     ap.add_argument("--runs", nargs="*", default=["baseline", "fallback"],
                     help="run names to include, in order")
     args = ap.parse_args(argv)
@@ -47,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
         print("no usable runs - run scripts/run_experiments.sh first", file=sys.stderr)
         return 1
 
-    out = render_comparison(runs, args.out, target_seconds=args.seconds)
+    out = render_comparison(runs, args.out, target_seconds=args.seconds, layout=args.layout)
     size_mb = out.stat().st_size / 1e6
     print(f"wrote {out} ({size_mb:.1f} MB, {len(runs)} runs, ~{args.seconds:.0f}s)")
     return 0

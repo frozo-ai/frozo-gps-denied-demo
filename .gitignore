@@ -10,6 +10,8 @@ logs/*.ulg
 logs/*.csv
 logs/*.jsonl
 media/*.mov
+# web-format variant: rendered on demand for the site, not a repo deliverable
+media/comparison-web.mp4
 
 # Keep directory structure
 !logs/.gitkeep

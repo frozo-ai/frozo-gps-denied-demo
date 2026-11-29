@@ -26,7 +26,15 @@ TARGET_SECONDS = 24.0
 
 
 def render_comparison(runs: list[RunPlotData], out_path: str | Path, *,
-                      fps: int = FPS, target_seconds: float = TARGET_SECONDS) -> Path:
+                      fps: int = FPS, target_seconds: float = TARGET_SECONDS,
+                      layout: str = "row") -> Path:
+    """Render the comparison.
+
+    layout "row" puts every panel on one line, which suits a wide screen but gives
+    a ~3.2:1 frame that is illegible when embedded at half the width of a web page.
+    layout "stacked" puts the ground tracks on the top row and the error chart
+    across the bottom, giving roughly 6:5, which stays readable in a page column.
+    """
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg not found on PATH - needed to encode the comparison video")
     if not runs:
@@ -41,11 +49,16 @@ def render_comparison(runs: list[RunPlotData], out_path: str | Path, *,
     t_frames = np.linspace(0.0, t_end, n_frames)
 
     n = len(runs)
-    fig = plt.figure(figsize=(6.0 * n + 5.2, 5.4))
-    gs = fig.add_gridspec(1, n + 1, width_ratios=[1.0] * n + [1.1], wspace=0.28)
-
-    track_axes = [fig.add_subplot(gs[0, i]) for i in range(n)]
-    ax_err = fig.add_subplot(gs[0, n])
+    if layout == "stacked":
+        fig = plt.figure(figsize=(5.6 * n, 9.4))
+        gs = fig.add_gridspec(2, n, height_ratios=[1.32, 1.0], hspace=0.30, wspace=0.26)
+        track_axes = [fig.add_subplot(gs[0, i]) for i in range(n)]
+        ax_err = fig.add_subplot(gs[1, :])
+    else:
+        fig = plt.figure(figsize=(6.0 * n + 5.2, 5.4))
+        gs = fig.add_gridspec(1, n + 1, width_ratios=[1.0] * n + [1.1], wspace=0.28)
+        track_axes = [fig.add_subplot(gs[0, i]) for i in range(n)]
+        ax_err = fig.add_subplot(gs[0, n])
 
     all_e = np.concatenate([np.concatenate([r.series.est_e, r.series.truth_e]) for r in runs])
     all_n = np.concatenate([np.concatenate([r.series.est_n, r.series.truth_n]) for r in runs])
