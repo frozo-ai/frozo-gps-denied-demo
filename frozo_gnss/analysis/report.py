@@ -93,6 +93,13 @@ def _denial_time_in_log(series, meta: dict, ulog_path=None) -> float | None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Build comparison plots and results table")
+    ap.add_argument("--plot-runs", nargs="*", default=["baseline", "fallback"],
+                    help="runs to draw in the headline figures; results.json always "
+                         "includes every run found")
+    args = ap.parse_args(argv)
+
     logs = Path("logs")
     plots = Path("plots")
     plots.mkdir(exist_ok=True)
@@ -140,6 +147,10 @@ def main(argv: list[str] | None = None) -> int:
         print("no usable runs", file=sys.stderr)
         return 1
 
+    # results.json carries every run; the headline figures stay to the two-way
+    # comparison so a secondary experiment does not blur the main message.
+    plotted = [r for r in runs if r.label in args.plot_runs] or runs
+    runs = plotted
     runs.sort(key=lambda r: r.label != "baseline")  # baseline first
     p1 = plot_error_comparison(runs, plots / "error_vs_time.png")
     p2 = plot_ground_tracks(runs, plots / "ground_tracks.png")

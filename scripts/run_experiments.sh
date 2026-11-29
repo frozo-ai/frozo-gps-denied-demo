@@ -13,7 +13,7 @@ for cfg in ${RUNS[@]}; do
   echo "######## $cfg ########"
   ./scripts/px4_sitl.sh
   extra=""
-  [ "$cfg" = "fallback_flow" ] && extra="--enable-flow"
+  [ "$cfg" = "fallback_flow" ] && extra="--enable-flow --no-vio"
   $PY -m frozo_gnss.run_demo --config "config/${cfg}.yaml" $extra
 done
 

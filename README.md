@@ -196,12 +196,51 @@ Not inferred from the error difference:
 | `plots/results.json` | the numbers above, machine-readable |
 | `media/comparison.mp4` | 22 s animated side-by-side, built from the logs |
 
+The headline figures compare baseline against the vision fallback;
+`plots/results.json` carries every run including `fallback_flow`. Regenerate with
+`python -m frozo_gnss.analysis.report --plot-runs baseline fallback`.
+
 The video is generated from the flight logs rather than screen-recorded, because
 headless SITL has no window worth filming:
 
 ```bash
 python -m frozo_gnss.analysis.make_video --out media/comparison.mp4
 ```
+
+### Optical flow alone did not work (negative result)
+
+A third run, `fallback_flow`, injected synthetic optical flow with external vision
+switched off, to test the flow path on its own. It did not hold position:
+
+| | baseline | fallback (vision) | fallback_flow |
+|---|---:|---:|---:|
+| final horizontal error | 119.72 m | **1.19 m** | 105.34 m |
+| peak | 119.72 m | **2.86 m** | 105.34 m |
+
+Flow alone performed essentially like no fallback at all. What is established
+about it:
+
+- The injection did reach PX4: `sensor_optical_flow` appears in the log carrying
+  this project's `quality = 180` and its range values (0.6 to 16.0 m).
+- The small logged sample count (40 over 37.4 s) is a **logging rate limit**, not
+  data loss: PX4's default profile caps that topic at one sample per 1000 ms
+  (`logged_topics.cpp:226`). The 20 Hz stream was being delivered.
+- `vehicle_optical_flow` received only a single sample across the flight, which
+  suggests the data was not making it through PX4's flow processing into a
+  fusable form.
+
+The root cause was not isolated in the time available. The sign convention was
+derived from PX4 source rather than guessed (`frozo_gnss/inject/flow.py` documents
+the derivation, including the negation at `EKF2.cpp:2561`), and a wrong sign would
+be expected to make the vehicle diverge faster than baseline rather than track it,
+so the more likely explanation is that flow was gated out, not fused incorrectly.
+PX4's flow fusion depends on a terrain/height-above-ground estimate and is
+generally intended for low-altitude flight; this mission cruises at 15 m.
+
+**Treat optical flow in this repo as unvalidated.** The visual-odometry path is the
+one backed by measurements. Reporting it this way rather than quietly dropping the
+run is the point: a demo that only shows the configuration that worked is not
+evidence of anything.
 
 ### What this does and does not establish
 

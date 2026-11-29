@@ -28,6 +28,35 @@
       "25m": 35.696
     }
   },
+  "fallback_flow": {
+    "denial_mode": "sensor_off",
+    "fallback_enabled": true,
+    "flow_injected": true,
+    "denial_t_s_in_log": 19.91,
+    "while_denied": {
+      "samples": 4039,
+      "horiz_mean_m": 36.32142061420876,
+      "horiz_p95_m": 95.23600046266925,
+      "horiz_max_m": 105.3399766159541,
+      "horiz_final_m": 105.3399766159541,
+      "vert_mean_m": 0.21853275927142002,
+      "vert_max_m": 0.7030029296875
+    },
+    "whole_flight": {
+      "samples": 6528,
+      "horiz_mean_m": 22.49881092430234,
+      "horiz_p95_m": 89.07441099042947,
+      "horiz_max_m": 105.3399766159541,
+      "horiz_final_m": 105.3399766159541,
+      "vert_mean_m": 0.1637476796900471,
+      "vert_max_m": 0.7030029296875
+    },
+    "time_to_exceed_s": {
+      "5m": 26.096,
+      "10m": 28.816,
+      "25m": 34.256
+    }
+  },
   "fallback": {
     "denial_mode": "sensor_off",
     "fallback_enabled": true,

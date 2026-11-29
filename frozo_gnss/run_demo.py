@@ -60,6 +60,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-dir", default="logs")
     ap.add_argument("--enable-flow", action="store_true",
                     help="also inject synthetic optical flow alongside visual odometry")
+    ap.add_argument("--no-vio", action="store_true",
+                    help="suppress visual-odometry injection; use to test optical flow alone")
     args = ap.parse_args(argv)
 
     cfg = load_run_config(args.config)
@@ -136,7 +138,8 @@ def main(argv: list[str] | None = None) -> int:
             # state to offer.
             vio_pos = None
             if cfg.fallback_enabled:
-                vio_pos = vio.send(t_now, now)
+                if not args.no_vio:
+                    vio_pos = vio.send(t_now, now)
                 if flow is not None:
                     flow.send(t_now, now)
 
@@ -247,6 +250,7 @@ def main(argv: list[str] | None = None) -> int:
         "run": cfg.name,
         "fallback_enabled": cfg.fallback_enabled,
         "flow_injected": bool(flow),
+        "vio_injected": not args.no_vio and cfg.fallback_enabled,
         "denial_mode": cfg.denial.mode,
         "denial_trigger_after_legs_s": cfg.denial.trigger_after_s,
         "t_denied_s": None if t_denied is None else round(t_denied - t_start, 3),

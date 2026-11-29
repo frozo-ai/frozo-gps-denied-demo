@@ -1,0 +1,18 @@
+name: fallback_flow
+fallback_enabled: true
+# Optical flow ALONE, external vision deliberately disabled, so this is a clean
+# test of the flow sign convention derived from PX4 source. If the signs are
+# wrong the vehicle flies away rather than holding, which is unmistakable.
+px4_params:
+  EKF2_HGT_REF: 0      # barometric height reference (GPS reference is gone)
+  EKF2_EV_CTRL: 0      # external vision OFF - flow must stand on its own
+  EKF2_OF_CTRL: 1      # optical flow fusion
+denial:
+  mode: sensor_off
+  trigger_after_s: 8.0
+  duration_s: 60.0
+mission:
+  takeoff_altitude_m: 15.0
+vio:
+  drift_per_metre: 0.01
+  white_noise_sigma: 0.03
