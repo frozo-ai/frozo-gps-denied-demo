@@ -45,6 +45,14 @@ TELEMETRY_FIELDS = [
 ]
 
 
+def _relative_to_px4(path: Path, px4_dir: Path) -> str:
+    """Path relative to the PX4 checkout, so published metadata carries no home dir."""
+    try:
+        return str(path.relative_to(px4_dir))
+    except ValueError:
+        return path.name
+
+
 def _find_latest_ulog(px4_dir: Path) -> Path | None:
     logs = sorted(
         (px4_dir / "build/px4_sitl_default/rootfs/log").rglob("*.ulg"),
@@ -259,7 +267,9 @@ def main(argv: list[str] | None = None) -> int:
         "vio_model": cfg.vio.__dict__,
         "mission_events": [[round(t - t_start, 2), e] for t, e in mission.events],
         "ulog": None if ulog is None else str(ulog),
-        "ulog_source": None if ulog_src is None else str(ulog_src),
+        # Relative to PX4_DIR: an absolute path would bake the developer's home
+        # directory into a published artifact.
+        "ulog_source": None if ulog_src is None else _relative_to_px4(ulog_src, Path(args.px4_dir)),
     }
     meta_path = out_dir / f"{cfg.name}_meta.json"
     meta_path.write_text(json.dumps(meta, indent=2, default=str))
